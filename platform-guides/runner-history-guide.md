@@ -19,6 +19,9 @@ How to write the runner history file. The runner prompt gives you the history pa
 
 - `### Summary` — 3-10 bullet points focused on what the next session needs to know (final state, key decisions, remaining work). If any CLI command output includes a `webUrl` field during this run, include it as a clickable markdown link in the relevant summary bullet.
 - `### Questions for User` — include only blocking or decision-required questions (up to 3). Write `None` if there are no questions.
+  - Follow each question with your recommended answer on its own line (`Recommended: ...`), phrased so that a plain "yes" accepts it. The person still decides; the recommendation only lowers the cost of answering.
+  - Ask only questions whose prerequisites are already settled. Hold a question that depends on another question's answer for a later run.
+  - Look up facts yourself. Ask the person only for decisions.
 
 ## Do NOT Include
 

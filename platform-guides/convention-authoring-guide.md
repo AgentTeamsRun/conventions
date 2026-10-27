@@ -119,6 +119,9 @@ Use standard Tiptap-toolbar markdown — headings, blockquotes (warnings/constra
 - **Headings**: H1 = section, H2/H3/H4 = nesting. Do **not** skip levels (H1 → H3 is not allowed).
 - **Mermaid**: a fenced ` ```mermaid ` block renders in the web viewer; it stays plain text in CLI/raw, so keep nearby prose self-contained.
 - **Writing style**: prefer **imperative** phrasing ("Do X", "Do not do Y"); keep examples in fenced, executable code blocks; prefer multiple small focused conventions over one huge document.
+- **Pair every prohibition with the goal**: a bare "Do not X" puts X into the reader's context. State the behavior you want first; keep a prohibition only for a hard guardrail that cannot be phrased positively, and write the positive goal next to it.
+- **Give each step a completion criterion**: end a procedure step with a condition the reader can check ("every changed model is listed", "the command exits 0"). Vague criteria such as "once you understand it" invite stopping early.
+- **Delete no-ops**: test each sentence with "does this change behavior compared with what the model does by default?" Delete the whole sentence when the answer is no. When opinions split, run both versions instead of debating.
 
 ### Markers (recommended prefixes)
 

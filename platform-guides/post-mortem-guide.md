@@ -42,6 +42,7 @@ Issues that surfaced during development execution and are likely to recur if lef
 - **Timeline** — collect logs, alerts, and key timestamps first; identify the affected systems and user segments. Use a clear timeline with timestamps when available.
 - **No blame** — focus on systems and process, including what detection/monitoring failed and how to improve it.
 - **Action items** — concrete, testable, with clear ownership; track like normal plans when they need engineering work.
+- **Route each prevention item** — tag it as one of: _check_ (a mechanical violation — fixed syntax pattern, banned API, import shape, file location — becomes a lint rule, pre-commit hook, or CI job), _rule_ (needs judgment, so it goes into a convention), or _judgment_ (left to review). Before proposing a new check, read the existing check commands and CI configuration: an existing check that is not wired into CI, or is silently broken, is the more common finding.
 - **Status**: `OPEN`, `IN_PROGRESS`, or `RESOLVED`.
 
 ## Diagrams (Mermaid)
