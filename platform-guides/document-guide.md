@@ -113,7 +113,8 @@ When writing `MARKDOWN` documents, use Tiptap-compatible markdown so they remain
 - Use fenced code blocks with triple backticks.
 - Use GFM table syntax for tables.
 - Use a fenced `mermaid` code block for inline diagrams inside prose — for standalone diagrams, prefer `contentType: "MERMAID"`.
-- For interactive HTML/CSS/JS widgets, use `contentType: "HTML"` instead of embedding raw HTML in `MARKDOWN`.
+- To mix visuals or widgets inside a `MARKDOWN` document while keeping Tiptap editing and quote comments, use a fenced `svg` block (rendered in a script-blocked sandbox) or a fenced `artifact-html` block (rendered in a strict-CSP `allow-scripts` sandbox). Plain `html` code blocks remain syntax-highlighted code snippets.
+- For full-page interactive HTML/CSS/JS widgets, use `contentType: "HTML"` instead of embedding raw HTML in `MARKDOWN`.
 
 ## Diagrams (Mermaid)
 
