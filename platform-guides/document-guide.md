@@ -93,29 +93,18 @@ Tags have two layers. Only **confirmed** tags (`tags`) drive the document folder
 - **Use `/` for hierarchy.** A tag like `work/planning/ai` renders as a nested folder (`work > planning > ai`) in the document tree. Keep paths shallow and consistent.
 - Suggestions are capped at 20 per document; confirmed tags at 10.
 
-## Content Types
-
-Documents support four `contentType` values (default: `MARKDOWN`). Pass `contentType` in MCP write tools (`agentteams_document_create` / `agentteams_document_update`) or `--content-type` in the CLI:
-
-| `contentType`        | When to use                                                                     | Rendering & Constraints                                                                                                                                                                                                                                                                |
-| -------------------- | ------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `MARKDOWN` (default) | Prose, specs, notes, guides, meeting minutes                                    | Edited and rendered in the Web Tiptap editor. Inline `mermaid` code blocks render automatically. Avoid raw HTML inside `MARKDOWN` — Tiptap strips most inline HTML.                                                                                                                    |
-| `HTML`               | Interactive prototypes, dashboards, calculators, charts, standalone web widgets | Rendered in a sandboxed `iframe` (`sandbox="allow-scripts"`, no `allow-same-origin`) with a strict CSP that blocks external network requests and CDN fetches. Write a **self-contained single HTML file** with inline CSS/JS (no external `<script src>` / `<link href>` / `fetch()`). |
-| `SVG`                | Vector graphics, icons, architecture illustrations                              | Rendered in a script-blocked sandboxed frame (`sandbox=""`). Keep markup self-contained without scripts or external references.                                                                                                                                                        |
-| `MERMAID`            | Standalone diagram artifacts managed and versioned independently                | Rendered via `@agentteams/mermaid-renderer`. Supported types: `flowchart`, `sequenceDiagram`, `erDiagram`, `gantt`, `stateDiagram-v2`.                                                                                                                                                 |
-
 ## Markdown Structure Tips
 
-When writing `MARKDOWN` documents, use Tiptap-compatible markdown so they remain editable in the web editor:
+Write Documents in Tiptap-compatible markdown so they remain editable in the web editor:
 
 - Use `#` / `##` for headings.
 - Use `-` for unordered lists.
 - Use fenced code blocks with triple backticks.
 - Use GFM table syntax for tables.
-- Use a fenced `mermaid` code block for inline diagrams inside prose — for standalone diagrams, prefer `contentType: "MERMAID"`.
-- To mix visuals or widgets inside a `MARKDOWN` document while keeping Tiptap editing and quote comments, use a fenced `svg` block (rendered in a script-blocked sandbox) or a fenced `artifact-html` block (rendered in a strict-CSP `allow-scripts` sandbox). Plain `html` code blocks remain syntax-highlighted code snippets.
-- For full-page interactive HTML/CSS/JS widgets, use `contentType: "HTML"` instead of embedding raw HTML in `MARKDOWN`.
+- Use a fenced `mermaid` code block for diagrams — it renders in the web viewer (see below).
+- Use a fenced `svg` block for inline vector diagrams (rendered in a script-blocked sandbox) or a fenced `artifact-html` block for self-contained interactive HTML/CSS/JS widgets (rendered in a strict-CSP `allow-scripts` sandbox with no external network fetches). Plain `html` code blocks stay syntax-highlighted code snippets.
+- Avoid raw inline HTML outside `artifact-html` — the Tiptap editor strips most inline HTML.
 
 ## Diagrams (Mermaid)
 
-A fenced `mermaid` block renders inside `MARKDOWN` documents in the web viewer (or use `contentType: "MERMAID"` for a standalone diagram artifact); it stays plain text in CLI/raw, so keep the prose self-contained. Types: `flowchart`, `sequenceDiagram`, `erDiagram`, `gantt`, `stateDiagram-v2`.
+A fenced `mermaid` block renders in the web viewer; it stays plain text in CLI/raw, so keep the prose self-contained. Types: `flowchart`, `sequenceDiagram`, `erDiagram`, `gantt`, `stateDiagram-v2`.
