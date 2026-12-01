@@ -102,9 +102,50 @@ Write Documents in Tiptap-compatible markdown so they remain editable in the web
 - Use fenced code blocks with triple backticks.
 - Use GFM table syntax for tables.
 - Use a fenced `mermaid` code block for diagrams — it renders in the web viewer (see below).
-- Use a fenced `svg` block for inline vector diagrams (rendered in a script-blocked sandbox) or a fenced `artifact-html` block for self-contained interactive HTML/CSS/JS widgets (rendered in a strict-CSP `allow-scripts` sandbox with no external network fetches). Plain `html` code blocks stay syntax-highlighted code snippets.
+- Use a fenced `svg` block for inline vector diagrams (rendered in a script-blocked sandbox) or a fenced `artifact-html` block for self-contained interactive HTML/CSS/JS widgets (rendered in a strict-CSP `allow-scripts` sandbox with no external network fetches) — see Interactive Blocks below for when to reach for one. Plain `html` code blocks stay syntax-highlighted code snippets.
 - Avoid raw inline HTML outside `artifact-html` — the Tiptap editor strips most inline HTML.
 
 ## Diagrams (Mermaid)
 
 A fenced `mermaid` block renders in the web viewer; it stays plain text in CLI/raw, so keep the prose self-contained. Types: `flowchart`, `sequenceDiagram`, `erDiagram`, `gantt`, `stateDiagram-v2`.
+
+## Interactive Blocks (`artifact-html`)
+
+Prefer an `artifact-html` block over static prose or a long table when the reader understands the content better by **operating** it than by reading it. A document is read by a person in the web viewer, so use what the viewer can do.
+
+Reach for one when the content is:
+
+- **A comparison across several axes** — options, plans, or vendors the reader wants to sort, filter, or toggle instead of scanning a wide table.
+- **A calculation with inputs** — cost, capacity, or schedule estimates where the reader should change a number and see the result.
+- **A process or state to step through** — a flow, timeline, or before/after the reader moves through at their own pace.
+- **A large data set** — more rows than fit on a screen, where search, tabs, or collapsing keeps the document short.
+
+Stay with plain markdown when the content is a short list, a small table, linear prose, or a diagram that `mermaid` or `svg` already expresses. Interactivity that adds nothing to understanding is noise — do not wrap ordinary text in a widget.
+
+Rules for writing one:
+
+- **Self-contained.** Put all HTML, CSS, and JS inside the block. External scripts, stylesheets, fonts, images, and `fetch` calls are blocked; cookies and browser storage are unavailable, so state lives only in memory and resets on reload.
+- **The prose must stand without it.** The block stays plain code in CLI/raw output and does not run there. State the conclusion and the key numbers in the surrounding text; the widget is for exploring them, not the only place they exist.
+- **Fit the frame.** The inline preview is a fixed-height frame (about 420px) on a white background, with a fullscreen toggle. Design for that height, let longer content scroll inside the widget, and set your own text and background colors instead of assuming a theme.
+- **One purpose per block.** Keep each widget small and focused. Split unrelated interactions into separate blocks with prose between them.
+- **Usable by everyone.** Use real `<button>`, `<input>`, and `<label>` elements so the widget works with a keyboard, and do not convey meaning by color alone.
+
+Minimal shape:
+
+````markdown
+```artifact-html
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; color: #1f2937; }
+  output { font-weight: 600; }
+</style>
+<label>Seats <input id="seats" type="number" value="5" min="1" /></label>
+<p>Monthly cost: <output id="cost"></output></p>
+<script>
+  const seats = document.getElementById('seats');
+  const cost = document.getElementById('cost');
+  const render = () => (cost.textContent = '$' + seats.value * 12);
+  seats.addEventListener('input', render);
+  render();
+</script>
+```
+````
